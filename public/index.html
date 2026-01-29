@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Testing Intelligence Platform</title>
+  <meta name="description" content="AI-powered multi-repository testing and analysis platform for SaaS systems">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">🧠</span>
+          <span class="logo-text">AI Testing Intelligence</span>
+          <span class="version-badge">v4.1 Trust Layer</span>
+        </div>
+        <div class="header-status" id="aiStatus">
+          <span class="status-dot"></span>
+          <span class="status-text">Checking AI...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Input Section -->
+      <section class="input-section" id="inputSection">
+        <div class="section-header">
+          <h1 id="analysisTitle">Repository Analysis</h1>
+          <p class="section-subtitle" id="analysisSubtitle">
+            Analyze one or more repositories. Add a single repo for solo analysis,
+            or multiple repos for cross-repository insights.
+          </p>
+        </div>
+
+        <!-- Repository List -->
+        <div class="repo-list-container">
+          <div class="repo-list-header">
+            <h3>Repositories</h3>
+            <button class="btn btn-secondary" id="addRepoBtn">
+              <span>+</span> Add Repository
+            </button>
+          </div>
+
+          <div class="repo-list" id="repoList">
+            <!-- Repository entries will be added here -->
+          </div>
+
+          <div class="repo-empty" id="repoEmpty">
+            <p>No repositories added yet. Click "Add Repository" to begin.</p>
+          </div>
+        </div>
+
+        <!-- Repository Input Modal -->
+        <div class="modal" id="repoModal">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3>Add Repository</h3>
+              <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+              <div class="input-group">
+                <label>Repository Source</label>
+                <div class="source-toggle">
+                  <button class="source-btn active" data-source="url">Git URL</button>
+                  <button class="source-btn" data-source="local">Local Path</button>
+                </div>
+              </div>
+
+              <div class="input-group" id="urlInput">
+                <label for="repoUrl">Git Repository URL</label>
+                <input type="text" id="repoUrl" placeholder="https://github.com/org/repo.git">
+              </div>
+
+              <div class="input-group hidden" id="localInput">
+                <label for="localPath">Local Path</label>
+                <input type="text" id="localPath" placeholder="D:\Projects\my-app">
+              </div>
+
+              <div class="input-group">
+                <label for="repoType">Repository Type</label>
+                <select id="repoType">
+                  <option value="unknown">Auto-detect</option>
+                  <option value="frontend">Frontend</option>
+                  <option value="backend">Backend API</option>
+                  <option value="auth">Auth Service</option>
+                  <option value="shared">Shared Library</option>
+                  <option value="full-stack">Full Stack</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="repoName">Repository Name (Optional)</label>
+                <input type="text" id="repoName" placeholder="Leave empty to auto-detect">
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-secondary" id="cancelRepo">Cancel</button>
+              <button class="btn btn-primary" id="confirmRepo">Add Repository</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Start Analysis Button -->
+        <div class="action-container">
+          <button class="btn btn-primary btn-large" id="startAnalysis" disabled>
+            <span class="btn-icon">🔍</span>
+            <span class="btn-text" id="analysisButtonText">Start Analysis</span>
+          </button>
+          <p class="action-hint" id="analysisHint">Add at least one repository to begin</p>
+        </div>
+
+        <!-- Safety Notice -->
+        <div class="safety-notice">
+          <div class="notice-icon">🔒</div>
+          <div class="notice-content">
+            <strong>Safety Guarantee:</strong> This platform never modifies code,
+            pushes commits, creates PRs, or deploys anything. Read-only analysis only.
+          </div>
+        </div>
+      </section>
+
+      <!-- Progress Section -->
+      <section class="progress-section hidden" id="progressSection">
+        <div class="progress-header">
+          <h2>Analyzing Repositories</h2>
+          <p class="progress-subtitle" id="repoCount">0 repositories</p>
+        </div>
+
+        <div class="progress-repos" id="progressRepos">
+          <!-- Repository badges will appear here -->
+        </div>
+
+        <div class="progress-bar-container">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+          </div>
+          <div class="progress-text" id="progressText">Initializing...</div>
+        </div>
+
+        <div class="phase-list" id="phaseList">
+          <!-- Phases are dynamically generated based on analysis mode -->
+        </div>
+      </section>
+
+      <!-- Results Section -->
+      <section class="results-section hidden" id="resultsSection">
+        <div class="results-header">
+          <h2>Analysis Complete</h2>
+          <div class="results-actions">
+            <button class="btn btn-secondary" id="downloadJson">Download JSON</button>
+            <button class="btn btn-secondary" id="downloadPdf">Download PDF</button>
+            <button class="btn btn-primary" id="newAnalysis">New Analysis</button>
+          </div>
+        </div>
+
+        <!-- Repository Overview -->
+        <div class="results-card">
+          <h3>Repository Overview</h3>
+          <div class="repo-overview" id="repoOverview">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Products Detected -->
+        <div class="results-card">
+          <h3>Products Detected (Logical Entities)</h3>
+          <div class="products-grid" id="productsGrid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Health Scores -->
+        <div class="results-card">
+          <h3>Health Scores</h3>
+          <div class="scores-grid" id="scoresGrid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Critical Issues -->
+        <div class="results-card">
+          <h3>Critical Issues</h3>
+          <div class="issues-list" id="issuesList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="results-card">
+          <h3>Prioritized Recommendations</h3>
+          <div class="recommendations-list" id="recommendationsList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Executive Summary -->
+        <div class="results-card">
+          <h3>Executive Summary</h3>
+          <div class="executive-summary" id="executiveSummary">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>AI Testing Intelligence Platform v4.1 — Trust & Reliability Layer</p>
+      <p class="footer-disclaimer">
+        This platform provides diagnostics only. It never modifies code or deploys anything.
+      </p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
